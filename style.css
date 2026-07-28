@@ -1,3 +1,10 @@
+/*==================================================
+ HADITS AI
+ Theme : Middle East / Islamic Elegant
+==================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap');
+
 *{
 margin:0;
 padding:0;
@@ -6,55 +13,77 @@ box-sizing:border-box;
 
 body{
 
-font-family:Arial,Helvetica,sans-serif;
+font-family:'Cairo',Arial,sans-serif;
 
-background:#f4f6f9;
+background:
+linear-gradient(rgba(253,251,245,.96),rgba(253,251,245,.96)),
+url("https://www.transparenttextures.com/patterns/arabesque.png");
+
+background-color:#FDFBF5;
+
+color:#2E2E2E;
 
 padding:40px;
 
-color:#222;
-
 }
+
+/*============================*/
 
 .container{
 
-max-width:1000px;
+max-width:1050px;
 
 margin:auto;
 
 }
 
+/*============================*/
+
 .card{
 
 background:white;
 
-border-radius:18px;
+border-radius:22px;
 
-padding:35px;
+padding:40px;
 
-box-shadow:0 10px 30px rgba(0,0,0,.12);
+box-shadow:
+
+0 15px 40px rgba(0,0,0,.08);
+
+border-top:8px solid #C8A24A;
 
 }
 
+/*============================*/
+
 h1{
 
-font-size:42px;
+font-size:46px;
 
-color:#0b6e4f;
+color:#0F6B50;
 
 margin-bottom:10px;
+
+font-weight:700;
+
+text-align:center;
 
 }
 
 .subtitle{
 
-color:#666;
-
-margin-bottom:25px;
+text-align:center;
 
 font-size:18px;
 
+color:#6D6255;
+
+margin-bottom:30px;
+
 }
+
+/*============================*/
 
 input{
 
@@ -62,23 +91,35 @@ width:100%;
 
 padding:18px;
 
-font-size:24px;
+font-size:26px;
 
-border:2px solid #ddd;
+border-radius:14px;
 
-border-radius:10px;
+border:2px solid #D7D0C5;
+
+background:#FFFDF9;
 
 outline:none;
 
 transition:.3s;
 
+font-family:'Amiri',serif;
+
+direction:rtl;
+
+text-align:right;
+
 }
 
 input:focus{
 
-border-color:#0b6e4f;
+border-color:#C8A24A;
+
+box-shadow:0 0 15px rgba(200,162,74,.25);
 
 }
+
+/*============================*/
 
 .button-group{
 
@@ -86,33 +127,41 @@ display:flex;
 
 gap:15px;
 
-margin-top:20px;
+margin-top:25px;
 
-margin-bottom:20px;
+margin-bottom:25px;
 
 flex-wrap:wrap;
 
 }
 
+/*============================*/
+
 button{
 
-padding:15px 28px;
+flex:1;
 
-font-size:18px;
+padding:16px;
 
 border:none;
 
-border-radius:10px;
+border-radius:12px;
 
 cursor:pointer;
+
+font-size:18px;
+
+font-weight:bold;
 
 transition:.25s;
 
 }
 
+/*============================*/
+
 #btnMic{
 
-background:#0b6e4f;
+background:#0F6B50;
 
 color:white;
 
@@ -120,13 +169,17 @@ color:white;
 
 #btnMic:hover{
 
-background:#09543d;
+background:#0A523D;
+
+transform:translateY(-2px);
 
 }
 
+/*============================*/
+
 #btnCari{
 
-background:#1565c0;
+background:#C8A24A;
 
 color:white;
 
@@ -134,23 +187,31 @@ color:white;
 
 #btnCari:hover{
 
-background:#0f4d94;
+background:#B38D38;
+
+transform:translateY(-2px);
 
 }
 
+/*============================*/
+
 #status{
-
-font-size:18px;
-
-font-weight:bold;
 
 margin-top:10px;
 
 margin-bottom:25px;
 
-color:#0b6e4f;
+font-size:18px;
+
+font-weight:bold;
+
+color:#0F6B50;
+
+text-align:center;
 
 }
+
+/*============================*/
 
 #hasil{
 
@@ -158,15 +219,17 @@ margin-top:20px;
 
 }
 
+/*============================*/
+
 .welcome{
 
-background:#fafafa;
+background:#FFF9ED;
 
-border:1px dashed #ddd;
+border:2px dashed #C8A24A;
 
-padding:30px;
+border-radius:15px;
 
-border-radius:12px;
+padding:35px;
 
 text-align:center;
 
@@ -174,101 +237,155 @@ text-align:center;
 
 .welcome h2{
 
+color:#0F6B50;
+
 margin-bottom:15px;
 
-color:#0b6e4f;
+font-size:32px;
 
 }
 
-.result-card{
+.welcome ul{
 
 margin-top:20px;
 
-padding:25px;
+text-align:left;
 
-border-radius:12px;
+display:inline-block;
 
-background:#fff;
-
-border:1px solid #ddd;
+line-height:2;
 
 }
+
+/*============================*/
+
+.result-card{
+
+margin-top:25px;
+
+padding:30px;
+
+background:white;
+
+border-radius:16px;
+
+border-left:8px solid #0F6B50;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+/*============================*/
 
 .result-card h2{
 
 font-size:34px;
 
+color:#0F6B50;
+
 margin-bottom:20px;
 
-color:#0b6e4f;
-
 }
+
+/*============================*/
 
 .info{
 
-margin:8px 0;
+margin:10px 0;
 
 font-size:18px;
 
+line-height:1.8;
+
 }
 
+/*============================*/
+
 .score{
+
+margin:25px 0;
+
+padding:20px;
+
+background:#FFF9ED;
+
+border-radius:12px;
 
 font-size:34px;
 
 font-weight:bold;
 
-margin:20px 0;
+color:#C8A24A;
 
-color:#0b6e4f;
+text-align:center;
+
+border:2px solid #EAD7A6;
 
 }
+
+/*============================*/
 
 .arab{
 
-font-size:42px;
+font-family:'Amiri',serif;
+
+font-size:44px;
+
+line-height:2.2;
 
 direction:rtl;
 
-line-height:2;
-
 text-align:right;
 
-margin:25px 0;
+margin:30px 0;
 
-font-family:"Amiri","Traditional Arabic","Scheherazade New",serif;
+padding:25px;
+
+background:#FCFCFC;
+
+border-right:6px solid #C8A24A;
+
+border-radius:12px;
+
+color:#222;
 
 }
+
+/*============================*/
 
 .translation{
 
-font-size:20px;
-
-line-height:1.8;
-
 margin-top:20px;
 
+font-size:20px;
+
+line-height:2;
+
 }
+
+/*============================*/
 
 .explanation{
 
-margin-top:20px;
+margin-top:25px;
 
-padding:20px;
+padding:25px;
 
-background:#f8f8f8;
+background:#F7F4EE;
 
-border-left:5px solid #0b6e4f;
+border-left:6px solid #0F6B50;
 
-border-radius:8px;
+border-radius:12px;
 
-line-height:1.8;
+line-height:2;
 
 }
 
+/*============================*/
+
 .green{
 
-color:#0b8f3a;
+color:#1B8A3B;
 
 font-weight:bold;
 
@@ -276,7 +393,7 @@ font-weight:bold;
 
 .red{
 
-color:#d32f2f;
+color:#D32F2F;
 
 font-weight:bold;
 
@@ -284,11 +401,27 @@ font-weight:bold;
 
 .orange{
 
-color:#ff9800;
+color:#F39C12;
 
 font-weight:bold;
 
 }
+
+/*============================*/
+
+footer{
+
+margin-top:40px;
+
+text-align:center;
+
+font-size:15px;
+
+color:#777;
+
+}
+
+/*============================*/
 
 @media(max-width:768px){
 
@@ -306,19 +439,19 @@ padding:20px;
 
 h1{
 
-font-size:32px;
+font-size:34px;
+
+}
+
+.subtitle{
+
+font-size:16px;
 
 }
 
 input{
 
-font-size:20px;
-
-}
-
-button{
-
-width:100%;
+font-size:22px;
 
 }
 
@@ -328,9 +461,17 @@ flex-direction:column;
 
 }
 
+button{
+
+width:100%;
+
+}
+
 .arab{
 
 font-size:30px;
+
+line-height:2;
 
 }
 
