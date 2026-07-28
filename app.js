@@ -1,5 +1,5 @@
 //----------------------------------------------------
-// Hadits AI
+// Hadits AI Frontend
 //----------------------------------------------------
 
 const input = document.getElementById("inputArab");
@@ -7,107 +7,128 @@ const hasil = document.getElementById("hasil");
 const statusText = document.getElementById("status");
 
 document
-.getElementById("btnCari")
-.addEventListener("click", cari);
+  .getElementById("btnCari")
+  .addEventListener("click", cari);
 
 document
-.getElementById("btnMic")
-.addEventListener("click", startRecognition);
+  .getElementById("btnMic")
+  .addEventListener("click", startRecognition);
 
-input.addEventListener("keydown", function(e){
-
-if(e.key==="Enter"){
-cari();
-}
-
+input.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") {
+    cari();
+  }
 });
 
 //----------------------------------------------------
 // Cari Hadits
 //----------------------------------------------------
 
-async function cari(){
+async function cari() {
 
-const keyword=input.value.trim();
+  const keyword = input.value.trim();
 
-if(keyword===""){
+  if (keyword === "") {
 
-alert("Masukkan teks Arab.");
+    alert("Masukkan teks Arab.");
 
-return;
+    return;
 
-}
+  }
 
-statusText.innerHTML="⏳ Mencari hadits...";
+  statusText.innerHTML = "⏳ Mencari hadits...";
 
-try{
+  hasil.innerHTML = "";
 
-const response=await fetch(
-API_URL+"?keyword="+encodeURIComponent(keyword)
-);
+  try {
 
-const json=await response.json();
+    const response = await fetch(
 
-if(!json.success){
+      CONFIG.API_URL +
+      "?keyword=" +
+      encodeURIComponent(keyword)
 
-hasil.innerHTML="<h2>Hadits tidak ditemukan.</h2>";
+    );
 
-statusText.innerHTML="❌ Tidak ditemukan";
+    const json = await response.json();
 
-return;
+    if (!json.success) {
 
-}
+      hasil.innerHTML = `
 
-tampilkan(json.data);
+        <div class="result-card">
 
-statusText.innerHTML="✅ Hadits ditemukan";
+          <h2>Hadits tidak ditemukan</h2>
 
-}catch(err){
+        </div>
 
-console.log(err);
+      `;
 
-statusText.innerHTML="❌ Gagal terhubung";
+      statusText.innerHTML = "❌ Hadits tidak ditemukan";
 
-}
+      return;
+
+    }
+
+    tampilkan(json.data);
+
+    statusText.innerHTML = "✅ Hadits ditemukan";
+
+  }
+
+  catch (err) {
+
+    console.error(err);
+
+    hasil.innerHTML = `
+
+      <div class="result-card">
+
+        <h2>Gagal menghubungi server.</h2>
+
+      </div>
+
+    `;
+
+    statusText.innerHTML = "❌ Gagal terhubung";
+
+  }
 
 }
 
 //----------------------------------------------------
-// Tampilkan
+// Tampilkan Hadits
 //----------------------------------------------------
 
-function tampilkan(data){
+function tampilkan(data) {
 
-hasil.innerHTML=`
+  hasil.innerHTML = `
 
 <div class="result-card">
 
 <h2>${data.judul}</h2>
 
 <div class="info">
-<b>Kitab :</b>
-${data.kitab}
+<b>Kitab :</b> ${data.kitab}
 </div>
 
 <div class="info">
-<b>Bab :</b>
-${data.bab}
+<b>Bab :</b> ${data.bab}
 </div>
 
 <div class="info">
-<b>Nomor :</b>
-${data.nomor}
+<b>Nomor :</b> ${data.nomor}
 </div>
 
 <div class="info">
-<b>Perawi :</b>
-${data.perawi}
+<b>Perawi :</b> ${data.perawi}
 </div>
 
 <div class="score">
 
-Skor :
-${data.score}%
+🎯 Tingkat Kemiripan
+
+<b>${data.score}%</b>
 
 </div>
 
@@ -119,9 +140,7 @@ ${data.matan}
 
 <div class="translation">
 
-<b>Terjemah</b>
-
-<br><br>
+<h3>Terjemah</h3>
 
 ${data.terjemah}
 
@@ -129,9 +148,7 @@ ${data.terjemah}
 
 <div class="explanation">
 
-<b>Penjelasan</b>
-
-<br><br>
+<h3>Penjelasan</h3>
 
 ${data.penjelasan}
 
@@ -147,74 +164,72 @@ ${data.penjelasan}
 // Speech Recognition
 //----------------------------------------------------
 
-const SpeechRecognition=
-window.SpeechRecognition||
-window.webkitSpeechRecognition;
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
 
-let recognition=null;
+let recognition = null;
 
-if(SpeechRecognition){
+if (SpeechRecognition) {
 
-recognition=new SpeechRecognition();
+  recognition = new SpeechRecognition();
 
-recognition.lang="ar-SA";
+  recognition.lang = "ar-SA";
 
-recognition.continuous=false;
+  recognition.continuous = false;
 
-recognition.interimResults=false;
+  recognition.interimResults = false;
 
-recognition.maxAlternatives=1;
+  recognition.maxAlternatives = 1;
 
-recognition.onstart=function(){
+  recognition.onstart = function () {
 
-statusText.innerHTML="🎤 Mendengarkan...";
+    statusText.innerHTML = "🎤 Silakan membaca hadits...";
 
-};
+  };
 
-recognition.onresult=function(event){
+  recognition.onresult = function (event) {
 
-const text=
-event.results[0][0].transcript;
+    const text = event.results[0][0].transcript;
 
-input.value=text;
+    input.value = text;
 
-statusText.innerHTML="✔ Teks dikenali";
+    statusText.innerHTML = "✔ Suara dikenali";
 
-cari();
+    cari();
 
-};
+  };
 
-recognition.onerror=function(e){
+  recognition.onerror = function (event) {
 
-statusText.innerHTML=
-"❌ "+e.error;
+    console.error(event);
 
-};
+    statusText.innerHTML = "❌ Error : " + event.error;
 
-recognition.onend=function(){
+  };
 
-console.log("selesai");
+  recognition.onend = function () {
 
-};
+    console.log("Speech Recognition selesai");
+
+  };
 
 }
 
 //----------------------------------------------------
-// Start Mic
+// Start Microphone
 //----------------------------------------------------
 
-function startRecognition(){
+function startRecognition() {
 
-if(!recognition){
+  if (!recognition) {
 
-alert(
-"Browser tidak mendukung Speech Recognition."
-);
+    alert("Browser tidak mendukung Speech Recognition.");
 
-return;
+    return;
 
-}
+  }
 
-recognition.start();
+  recognition.start();
 
 }
