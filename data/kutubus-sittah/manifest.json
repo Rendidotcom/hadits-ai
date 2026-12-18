@@ -1,0 +1,98 @@
+{
+  "title": "Database Kutubus Sittah Lengkap (Arab & Terjemahan Indonesia)",
+  "totalHadits": 29261,
+  "totalKitab": 6,
+  "sources": [
+    {
+      "name": "gadingnst/hadith-api",
+      "url": "https://github.com/gadingnst/hadith-api",
+      "license": "MIT License (Gratis & Bebas Royalti)"
+    },
+    {
+      "name": "fawazahmed0/hadith-api",
+      "url": "https://github.com/fawazahmed0/hadith-api",
+      "license": "The Unlicense / Public Domain (Gratis & Bebas Royalti)"
+    }
+  ],
+  "books": [
+    {
+      "id": "bukhari",
+      "name": "Shahih al-Bukhari",
+      "imam": "Imam Muhammad bin Ismail al-Bukhari (w. 256 H)",
+      "total": 6638,
+      "emptyArab": 0,
+      "emptyInd": 0,
+      "sahihCount": 6638,
+      "hasanCount": 0,
+      "daifCount": 0,
+      "unknownCount": 0,
+      "gzipKB": 2871
+    },
+    {
+      "id": "muslim",
+      "name": "Shahih Muslim",
+      "imam": "Imam Muslim bin al-Hajjaj an-Naisaburi (w. 261 H)",
+      "total": 4930,
+      "emptyArab": 0,
+      "emptyInd": 0,
+      "sahihCount": 4930,
+      "hasanCount": 0,
+      "daifCount": 0,
+      "unknownCount": 0,
+      "gzipKB": 2302
+    },
+    {
+      "id": "abudawud",
+      "name": "Sunan Abu Dawud",
+      "imam": "Imam Abu Dawud Sulaiman as-Sijistani (w. 275 H)",
+      "total": 4419,
+      "emptyArab": 0,
+      "emptyInd": 0,
+      "sahihCount": 3171,
+      "hasanCount": 382,
+      "daifCount": 841,
+      "unknownCount": 25,
+      "gzipKB": 1836
+    },
+    {
+      "id": "tirmidzi",
+      "name": "Jami' at-Tirmidzi",
+      "imam": "Imam Muhammad bin Isa at-Tirmidzi (w. 279 H)",
+      "total": 3625,
+      "emptyArab": 0,
+      "emptyInd": 0,
+      "sahihCount": 2550,
+      "hasanCount": 278,
+      "daifCount": 697,
+      "unknownCount": 100,
+      "gzipKB": 1743
+    },
+    {
+      "id": "nasai",
+      "name": "Sunan an-Nasa'i",
+      "imam": "Imam Ahmad bin Syu'aib an-Nasa'i (w. 303 H)",
+      "total": 5364,
+      "emptyArab": 0,
+      "emptyInd": 0,
+      "sahihCount": 4784,
+      "hasanCount": 169,
+      "daifCount": 374,
+      "unknownCount": 37,
+      "gzipKB": 1555
+    },
+    {
+      "id": "ibnumajah",
+      "name": "Sunan Ibnu Majah",
+      "imam": "Imam Muhammad bin Yazid Ibnu Majah (w. 273 H)",
+      "total": 4285,
+      "emptyArab": 0,
+      "emptyInd": 0,
+      "sahihCount": 3017,
+      "hasanCount": 347,
+      "daifCount": 901,
+      "unknownCount": 20,
+      "gzipKB": 1305
+    }
+  ],
+  "generatedAt": "2026-12-18T07:37:55.183Z"
+}

@@ -91,7 +91,7 @@ width:100%;
 
 padding:18px;
 
-font-size:26px;
+font-size:24px;
 
 border-radius:14px;
 
@@ -103,11 +103,9 @@ outline:none;
 
 transition:.3s;
 
-font-family:'Amiri',serif;
+font-family:'Amiri','Cairo',serif;
 
-direction:rtl;
-
-text-align:right;
+text-align:start;
 
 }
 
@@ -116,6 +114,56 @@ input:focus{
 border-color:#C8A24A;
 
 box-shadow:0 0 15px rgba(200,162,74,.25);
+
+}
+
+/*============================*/
+
+.filter-group{
+
+display:flex;
+
+gap:15px;
+
+margin-top:16px;
+
+flex-wrap:wrap;
+
+}
+
+.filter-group select{
+
+flex:1;
+
+min-width:220px;
+
+padding:12px 16px;
+
+font-size:16px;
+
+font-family:'Cairo',Arial,sans-serif;
+
+font-weight:600;
+
+color:#2E2E2E;
+
+background:#FFFDF9;
+
+border:2px solid #D7D0C5;
+
+border-radius:12px;
+
+outline:none;
+
+cursor:pointer;
+
+transition:.2s;
+
+}
+
+.filter-group select:focus{
+
+border-color:#0F6B50;
 
 }
 
@@ -423,6 +471,107 @@ color:#777;
 
 /*============================*/
 
+.kitab-summary{
+margin-top:25px;
+padding-top:20px;
+border-top:1px dashed #EAD7A6;
+text-align:left;
+}
+
+.kitab-summary-header{
+font-size:16px;
+color:#0F6B50;
+margin-bottom:14px;
+text-align:center;
+}
+
+.kitab-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:12px;
+}
+
+.kitab-chip{
+background:#FFFFFF;
+border:1px solid #EAD7A6;
+border-left:4px solid #0F6B50;
+border-radius:10px;
+padding:12px 14px;
+}
+
+.kitab-chip-title{
+font-weight:700;
+color:#0F6B50;
+font-size:15px;
+}
+
+.kitab-chip-meta{
+font-size:13px;
+color:#6D6255;
+margin-top:3px;
+}
+
+/*============================*/
+
+.other-results{
+margin-top:15px;
+margin-bottom:15px;
+padding:18px;
+background:#FFF9ED;
+border:1px solid #EAD7A6;
+border-radius:14px;
+}
+
+.other-results h3{
+font-size:16px;
+color:#0F6B50;
+margin-bottom:12px;
+}
+
+.other-list{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.other-item{
+flex:0 1 auto;
+text-align:left;
+padding:10px 14px;
+background:#FFFFFF;
+border:2px solid #E5DCCB;
+border-radius:10px;
+font-size:14px;
+font-weight:600;
+color:#2E2E2E;
+cursor:pointer;
+transition:.2s;
+}
+
+.other-item:hover{
+border-color:#C8A24A;
+}
+
+.other-item.active{
+border-color:#0F6B50;
+background:#EFF8F4;
+}
+
+.other-item-title{
+display:block;
+color:#0F6B50;
+font-weight:700;
+}
+
+.other-item-meta{
+display:block;
+font-size:12px;
+color:#6D6255;
+margin-top:2px;
+}
+
+/*============================*/
+
 @media(max-width:768px){
 
 body{
@@ -451,10 +600,11 @@ font-size:16px;
 
 input{
 
-font-size:22px;
+font-size:20px;
 
 }
 
+.filter-group,
 .button-group{
 
 flex-direction:column;

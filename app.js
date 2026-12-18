@@ -1,10 +1,16 @@
 //----------------------------------------------------
-// Hadits AI Frontend
+// Hadits AI Frontend — Kutubus Sittah
 //----------------------------------------------------
 
 const input = document.getElementById("inputArab");
 const hasil = document.getElementById("hasil");
 const statusText = document.getElementById("status");
+const filterKitab = document.getElementById("filterKitab");
+const filterSahih = document.getElementById("filterSahih");
+const kitabSummary = document.getElementById("kitabSummary");
+
+let currentResults = [];
+let selectedIndex = 0;
 
 document
   .getElementById("btnCari")
@@ -20,144 +26,214 @@ input.addEventListener("keydown", function (e) {
   }
 });
 
+filterKitab.addEventListener("change", function () {
+  if (input.value.trim() !== "") {
+    cari();
+  }
+});
+
+filterSahih.addEventListener("change", function () {
+  if (input.value.trim() !== "") {
+    cari();
+  }
+});
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getGradeClass(statusSahih) {
+  if (statusSahih === "sahih") return "green";
+  if (statusSahih === "hasan") return "orange";
+  if (statusSahih === "daif") return "red";
+  return "";
+}
+
+//----------------------------------------------------
+// Load Kutubus Sittah Manifest Summary
+//----------------------------------------------------
+
+async function loadKitabSummary() {
+  if (!kitabSummary) return;
+  try {
+    const res = await fetch(CONFIG.BOOKS_URL);
+    const json = await res.json();
+    if (!json.success || !json.manifest) return;
+
+    const m = json.manifest;
+    const rows = m.books
+      .map(
+        (b) => `
+        <div class="kitab-chip">
+          <div class="kitab-chip-title">${escapeHtml(b.name)}</div>
+          <div class="kitab-chip-meta">${b.total.toLocaleString("id-ID")} hadits • ${b.sahihCount.toLocaleString("id-ID")} sahih</div>
+        </div>`
+      )
+      .join("");
+
+    kitabSummary.innerHTML = `
+      <div class="kitab-summary-header">
+        📚 Kelengkapan Database Kutubus Sittah: <b>${m.totalHadits.toLocaleString("id-ID")} Hadits</b> (${m.totalKitab} Kitab Induk — 100% Teks Arab &amp; Terjemahan Indonesia)
+      </div>
+      <div class="kitab-grid">${rows}</div>
+    `;
+  } catch (err) {
+    console.error("Gagal memuat ringkasan kitab:", err);
+  }
+}
+
+loadKitabSummary();
+
 //----------------------------------------------------
 // Cari Hadits
 //----------------------------------------------------
 
 async function cari() {
-
   const keyword = input.value.trim();
 
   if (keyword === "") {
-
-    alert("Masukkan teks Arab.");
-
+    statusText.innerHTML = "⚠️ Masukkan teks Arab, terjemahan Indonesia, atau nomor hadits.";
+    input.focus();
     return;
-
   }
 
-  statusText.innerHTML = "⏳ Mencari hadits...";
-
+  statusText.innerHTML = "⏳ Mencari hadits di Kutubus Sittah...";
   hasil.innerHTML = "";
 
   try {
+    const params = new URLSearchParams({
+      keyword,
+      kitab: filterKitab.value,
+      sahih: filterSahih.value,
+      limit: "15",
+    });
 
-    const response = await fetch(
-
-      CONFIG.API_URL +
-      "?keyword=" +
-      encodeURIComponent(keyword)
-
-    );
-
+    const response = await fetch(`${CONFIG.API_URL}?${params.toString()}`);
     const json = await response.json();
 
-    if (!json.success) {
-
+    if (!json.success || !json.data) {
       hasil.innerHTML = `
-
         <div class="result-card">
-
           <h2>Hadits tidak ditemukan</h2>
-
+          <p class="info">${escapeHtml(json.message || "Coba kata kunci lain atau ubah filter kitab/derajat.")}</p>
         </div>
-
       `;
-
       statusText.innerHTML = "❌ Hadits tidak ditemukan";
-
       return;
-
     }
 
-    tampilkan(json.data);
+    currentResults = Array.isArray(json.results) && json.results.length > 0
+      ? json.results
+      : [json.data];
+    selectedIndex = 0;
 
-    statusText.innerHTML = "✅ Hadits ditemukan";
-
-  }
-
-  catch (err) {
-
+    renderResults(json.totalMatched || currentResults.length);
+    statusText.innerHTML = `✅ Ditemukan ${json.totalMatched || currentResults.length} hadits yang cocok`;
+  } catch (err) {
     console.error(err);
-
     hasil.innerHTML = `
-
       <div class="result-card">
-
         <h2>Gagal menghubungi server.</h2>
-
       </div>
-
     `;
-
     statusText.innerHTML = "❌ Gagal terhubung";
-
   }
-
 }
 
 //----------------------------------------------------
-// Tampilkan Hadits
+// Tampilkan Hadits & Daftar Hasil
 //----------------------------------------------------
 
-function tampilkan(data) {
+function renderResults(totalMatched) {
+  const data = currentResults[selectedIndex];
+  if (!data) return;
+
+  const gradeClass = getGradeClass(data.statusSahih);
+
+  const listHtml =
+    currentResults.length > 1
+      ? `
+      <div class="other-results">
+        <h3>Hasil Pencarian Lainnya (${totalMatched} ditemukan, menampilkan ${currentResults.length} teratas):</h3>
+        <div class="other-list">
+          ${currentResults
+            .map((item, idx) => {
+              const cls = getGradeClass(item.statusSahih);
+              const activeCls = idx === selectedIndex ? "active" : "";
+              return `
+                <button type="button" class="other-item ${activeCls}" data-idx="${idx}">
+                  <span class="other-item-title">${escapeHtml(item.kitab)} No. ${escapeHtml(item.nomor)}</span>
+                  <span class="other-item-meta">
+                    <span class="${cls}">${escapeHtml(item.derajat)}</span> • Kemiripan ${escapeHtml(item.score)}%
+                  </span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+      `
+      : "";
 
   hasil.innerHTML = `
+    ${listHtml}
+    <div class="result-card">
 
-<div class="result-card">
+      <h2>${escapeHtml(data.judul)}</h2>
 
-<h2>${data.judul}</h2>
+      <div class="info">
+        <b>Kitab :</b> ${escapeHtml(data.kitab)}
+      </div>
 
-<div class="info">
-<b>Kitab :</b> ${data.kitab}
-</div>
+      <div class="info">
+        <b>Bab / Pembahasan :</b> ${escapeHtml(data.bab)}
+      </div>
 
-<div class="info">
-<b>Bab :</b> ${data.bab}
-</div>
+      <div class="info">
+        <b>Nomor :</b> ${escapeHtml(data.nomor)}
+      </div>
 
-<div class="info">
-<b>Nomor :</b> ${data.nomor}
-</div>
+      <div class="info">
+        <b>Perawi :</b> ${escapeHtml(data.perawi)}
+      </div>
 
-<div class="info">
-<b>Perawi :</b> ${data.perawi}
-</div>
+      <div class="info">
+        <b>Derajat / Riwayat :</b> <span class="${gradeClass}">${escapeHtml(data.derajat)}</span>
+      </div>
 
-<div class="score">
+      <div class="score">
+        🎯 Tingkat Kemiripan
+        <b>${escapeHtml(data.score)}%</b>
+      </div>
 
-🎯 Tingkat Kemiripan
+      <div class="arab" lang="ar" dir="rtl">
+        ${escapeHtml(data.matan)}
+      </div>
 
-<b>${data.score}%</b>
+      <div class="translation">
+        <h3>Terjemah (Bahasa Indonesia)</h3>
+        ${escapeHtml(data.terjemah)}
+      </div>
 
-</div>
+      <div class="explanation">
+        <h3>Keterangan Kitab &amp; Takhrij</h3>
+        ${escapeHtml(data.penjelasan)}
+      </div>
 
-<div class="arab">
+    </div>
+  `;
 
-${data.matan}
-
-</div>
-
-<div class="translation">
-
-<h3>Terjemah</h3>
-
-${data.terjemah}
-
-</div>
-
-<div class="explanation">
-
-<h3>Penjelasan</h3>
-
-${data.penjelasan}
-
-</div>
-
-</div>
-
-`;
-
+  hasil.querySelectorAll(".other-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedIndex = Number(btn.getAttribute("data-idx")) || 0;
+      renderResults(totalMatched);
+    });
+  });
 }
 
 //----------------------------------------------------
@@ -171,49 +247,31 @@ const SpeechRecognition =
 let recognition = null;
 
 if (SpeechRecognition) {
-
   recognition = new SpeechRecognition();
-
   recognition.lang = "ar-SA";
-
   recognition.continuous = false;
-
   recognition.interimResults = false;
-
   recognition.maxAlternatives = 1;
 
   recognition.onstart = function () {
-
-    statusText.innerHTML = "🎤 Silakan membaca hadits...";
-
+    statusText.innerHTML = "🎤 Silakan membaca hadits dalam bahasa Arab...";
   };
 
   recognition.onresult = function (event) {
-
     const text = event.results[0][0].transcript;
-
     input.value = text;
-
     statusText.innerHTML = "✔ Suara dikenali";
-
     cari();
-
   };
 
   recognition.onerror = function (event) {
-
     console.error(event);
-
-    statusText.innerHTML = "❌ Error : " + event.error;
-
+    statusText.innerHTML = "❌ Error pengenalan suara: " + escapeHtml(event.error);
   };
 
   recognition.onend = function () {
-
     console.log("Speech Recognition selesai");
-
   };
-
 }
 
 //----------------------------------------------------
@@ -221,15 +279,10 @@ if (SpeechRecognition) {
 //----------------------------------------------------
 
 function startRecognition() {
-
   if (!recognition) {
-
-    alert("Browser tidak mendukung Speech Recognition.");
-
+    statusText.innerHTML = "⚠️ Browser tidak mendukung Speech Recognition. Silakan ketik teks Arab atau Indonesia.";
     return;
-
   }
 
   recognition.start();
-
 }

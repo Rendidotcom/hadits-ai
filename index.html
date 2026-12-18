@@ -5,8 +5,9 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cari hadits lengkap dari Kutubus Sittah menggunakan tulisan Arab, suara, atau terjemahan Indonesia beserta status riwayat sahih.">
 
-<title>Hadits AI</title>
+<title>Hadits AI — Kutubus Sittah</title>
 
 <link rel="stylesheet" href="style.css">
 
@@ -21,17 +22,37 @@
 <h1>📖 Hadits AI</h1>
 
 <p class="subtitle">
-Cari hadits menggunakan tulisan Arab atau suara.
+Cari hadits lengkap dari <b>Kutubus Sittah</b> menggunakan tulisan Arab, suara, terjemahan Indonesia, atau nomor hadits.
 </p>
 
 <input
 id="inputArab"
 type="text"
-placeholder="Contoh : من سلك طريقا يلتمس فيه علما"
+placeholder="Contoh : من سلك طريقا يلتمس فيه علما  |  niat  |  Bukhari 1"
 autocomplete="off"
-dir="rtl"
+dir="auto"
 lang="ar"
 >
+
+<div class="filter-group">
+
+<select id="filterKitab" aria-label="Pilih Kitab Hadits">
+<option value="all">📚 Semua Kitab Kutubus Sittah (6 Kitab)</option>
+<option value="bukhari">Shahih al-Bukhari</option>
+<option value="muslim">Shahih Muslim</option>
+<option value="abudawud">Sunan Abu Dawud</option>
+<option value="tirmidzi">Jami' at-Tirmidzi</option>
+<option value="nasai">Sunan an-Nasa'i</option>
+<option value="ibnumajah">Sunan Ibnu Majah</option>
+</select>
+
+<select id="filterSahih" aria-label="Filter Derajat Riwayat">
+<option value="all">⚖️ Semua Derajat Riwayat</option>
+<option value="sahih">✅ Hanya Riwayat Shahih</option>
+<option value="sahih_hasan">✔ Riwayat Shahih &amp; Hasan</option>
+</select>
+
+</div>
 
 <div class="button-group">
 
@@ -46,7 +67,7 @@ lang="ar"
 </div>
 
 <p id="status">
-✅ Siap digunakan.
+✅ Database Kutubus Sittah siap digunakan.
 </p>
 
 <div id="hasil">
@@ -56,24 +77,30 @@ lang="ar"
 <h2>Assalamu'alaikum</h2>
 
 <p>
-
-Silakan gunakan salah satu cara berikut:
-
+Silakan gunakan salah satu cara berikut untuk mencari hadits dari <b>Kutubus Sittah</b>:
 </p>
 
 <ul>
 
-<li>🎤 Tekan <b>Mulai Membaca</b> lalu bacakan hadits.</li>
+<li>🎤 Tekan <b>Mulai Membaca</b> lalu bacakan potongan hadits dalam bahasa Arab.</li>
 
-<li>⌨ Ketik sebagian teks Arab pada kolom di atas.</li>
+<li>⌨ Ketik teks Arab (dengan/tanpa harakat), terjemahan Indonesia, atau kitab &amp; nomor (misal: <b>Muslim 4867</b>).</li>
 
-<li>🔍 Tekan <b>Cari Hadits</b> untuk mencari hadits yang paling mirip.</li>
+<li>⚖ Pilih filter <b>Hanya Riwayat Shahih</b> untuk menyaring hadits yang berderajat sahih.</li>
 
 </ul>
 
+<div id="kitabSummary" class="kitab-summary">
+Memuat daftar kelengkapan Kutubus Sittah...
 </div>
 
 </div>
+
+</div>
+
+<footer>
+Sumber Data Terbuka &amp; Bebas Royalti: <b>gadingnst/hadith-api</b> (MIT License) &amp; <b>fawazahmed0/hadith-api</b> (Public Domain / Unlicense).
+</footer>
 
 </div>
 
