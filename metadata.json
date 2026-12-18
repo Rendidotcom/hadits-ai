@@ -1,0 +1,7 @@
+{
+  "name": "Hadits AI",
+  "description": "Cari hadits menggunakan tulisan Arab atau suara.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

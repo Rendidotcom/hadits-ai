@@ -1,0 +1,15 @@
+{
+  "name": "hadits-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cari hadits menggunakan tulisan Arab atau suara.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "echo \"Static site ready\"",
+    "lint": "node --check server.js && node --check app.js && node --check config.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
