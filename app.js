@@ -11,6 +11,8 @@ const kitabSummary = document.getElementById("kitabSummary");
 
 let currentResults = [];
 let selectedIndex = 0;
+let activeSearchController = null;
+const clientSearchCache = new Map();
 
 document
   .getElementById("btnCari")
@@ -102,19 +104,54 @@ async function cari() {
     return;
   }
 
+  const params = new URLSearchParams({
+    keyword,
+    kitab: filterKitab.value,
+    sahih: filterSahih.value,
+    limit: "15",
+  });
+  const cacheKey = params.toString();
+
+  if (clientSearchCache.has(cacheKey)) {
+    const cachedJson = clientSearchCache.get(cacheKey);
+    if (!cachedJson.success || !cachedJson.data) {
+      hasil.innerHTML = `
+        <div class="result-card">
+          <h2>Hadits tidak ditemukan</h2>
+          <p class="info">${escapeHtml(cachedJson.message || "Coba kata kunci lain atau ubah filter kitab/derajat.")}</p>
+        </div>
+      `;
+      statusText.innerHTML = "❌ Hadits tidak ditemukan";
+      return;
+    }
+    currentResults = Array.isArray(cachedJson.results) && cachedJson.results.length > 0
+      ? cachedJson.results
+      : [cachedJson.data];
+    selectedIndex = 0;
+    renderResults(cachedJson.totalMatched || currentResults.length);
+    statusText.innerHTML = `✅ Ditemukan ${cachedJson.totalMatched || currentResults.length} hadits yang cocok`;
+    return;
+  }
+
+  if (activeSearchController) {
+    activeSearchController.abort();
+  }
+  activeSearchController = new AbortController();
+
   statusText.innerHTML = "⏳ Mencari hadits di Kutubus Sittah...";
   hasil.innerHTML = "";
 
   try {
-    const params = new URLSearchParams({
-      keyword,
-      kitab: filterKitab.value,
-      sahih: filterSahih.value,
-      limit: "15",
+    const response = await fetch(`${CONFIG.API_URL}?${cacheKey}`, {
+      signal: activeSearchController.signal,
     });
-
-    const response = await fetch(`${CONFIG.API_URL}?${params.toString()}`);
     const json = await response.json();
+
+    if (clientSearchCache.size >= 100) {
+      const oldestKey = clientSearchCache.keys().next().value;
+      clientSearchCache.delete(oldestKey);
+    }
+    clientSearchCache.set(cacheKey, json);
 
     if (!json.success || !json.data) {
       hasil.innerHTML = `
@@ -135,6 +172,7 @@ async function cari() {
     renderResults(json.totalMatched || currentResults.length);
     statusText.innerHTML = `✅ Ditemukan ${json.totalMatched || currentResults.length} hadits yang cocok`;
   } catch (err) {
+    if (err && err.name === "AbortError") return;
     console.error(err);
     hasil.innerHTML = `
       <div class="result-card">
