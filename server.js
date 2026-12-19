@@ -11,9 +11,6 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
-// Pre-warm database & inverted index on boot
-ensureLoaded();
-
 app.get('/api/books', (req, res) => {
   res.setHeader('Cache-Control', 'public, max-age=3600');
   res.json({
@@ -80,6 +77,10 @@ app.get('/api/hadits/:kitab/:nomor', (req, res) => {
   });
 });
 
+app.all('/api/*', (req, res) => {
+  res.status(404).json({ success: false, message: 'Endpoint API tidak ditemukan.' });
+});
+
 // Static assets
 app.use(express.static(path.join(__dirname), { extensions: ['html'] }));
 
@@ -87,6 +88,12 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Hadits AI server running at http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  // Pre-warm database & inverted index on boot for standalone server
+  ensureLoaded();
+  app.listen(PORT, HOST, () => {
+    console.log(`Hadits AI server running at http://${HOST}:${PORT}`);
+  });
+}
+
+module.exports = app;
